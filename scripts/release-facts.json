@@ -39,14 +39,7 @@
     "page, delete its provenance sentence and the entry (leave the list empty), and the",
     "full check is back."
   ],
-  "transcript_exemptions": [
-    {
-      "file": "getting-started/doctor.mdx",
-      "captured_from": "0.6.4",
-      "for_release": "0.6.5",
-      "reason": "arXiv's export API answered HTTP 403 to the release machine on two networks, from 2026-12-01T23:05Z to at least 2026-12-02T10:55Z, while status.arxiv.org listed it up; a 0.6.5 capture would have published that refusal as doctor's normal output. doctor.py, http.py, config.py and every source module are unchanged between v0.6.4 and v0.6.5."
-    }
-  ],
+  "transcript_exemptions": [],
 
   "_version_allowlist": [
     "Every product-version occurrence in prose (outside fenced code blocks). Anything",
