@@ -125,7 +125,7 @@ Each section of the brief feeds a specific part of the plan.
 | **What we need to decide or answer** | The sub-criteria every paper is scored against. Name the actual open choices, or the actual questions. |
 | **What we already believe (the premise)** | The `contradictory` query. A scan that only confirms the premise is not evidence. |
 | **Exclusions** | `must_not`, enforced in code at word boundaries — never as NOT-terms in query text. |
-| **Known papers or authors** | `anchors`: pinned into the pool, exempt from the filters and the cap, always used as expansion seeds. |
+| **Known papers or authors** | `anchors`: pinned into the pool, exempt from the filters and the cap, always used as expansion seeds. One dated before the window is tagged out-of-window like any classic, so it competes for the `--foundational` slots, not the main ranking; at `--foundational 0` it is not emitted. |
 
 Worked templates ship with the skill:
 `skills/research-scan/examples/brief.example.md` is a `build` brief, and
