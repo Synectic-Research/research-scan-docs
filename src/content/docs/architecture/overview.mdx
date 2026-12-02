@@ -91,8 +91,16 @@ and the limits on that evidence are on
 implementation is linked from
 [Contributing](/contributing/#the-experimental-drivers).
 
-Every stage is idempotent and re-runnable: change `queries.json` or pass a flag
-and re-run from the stage it affects.
+The stages that read the pool without growing it — `coverage`, `shortlist`,
+`verify` and `emit` — are idempotent: pass a flag or change a score and re-run
+them. The stages that grow it run once per round. A second `expand`,
+`retrieve --round 2` or `expand --round 2` exits 2 naming what it found, and so
+does `retrieve` once a later stage has run. To change `queries.json` after that,
+start over with `research-scan retrieve --restart`, after removing any `round2`
+gap queries — it exits 2 while they remain. Once retrieval succeeds it clears
+every later stage's CLI-owned files. `queries.json`, `screen.json` and
+`ranked.json` are kept, but the last two describe the old pool: screen and
+expand again.
 
 ## Sources and routing
 

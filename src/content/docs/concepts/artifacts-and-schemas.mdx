@@ -52,10 +52,14 @@ This is the design decision that makes everything else portable.
 `queries.json` and see what was actually searched, `screen.json` and see what
 scores were actually given, `manifest.json` and see what was dropped and why.
 
-**They are resumable.** Every stage is idempotent and re-runnable. Change
-`queries.json` and re-run from `retrieve`. Change a screening score and re-run
-from `expand`. Nothing needs to be redone from the top because nothing was held in
-memory.
+**They are resumable.** Nothing is held in memory, so a scan picks up from its
+files. Change a screening score or a ranking and re-run `coverage`, `shortlist`,
+`verify` or `emit` — they are idempotent. The stages that grow the pool run once
+per round and refuse a second run, because it would stack new additions on the
+first. To change `queries.json` once `expand` or any later stage has run, remove
+any `round2` gap queries and run `research-scan retrieve --restart`. It starts the
+run over from retrieval and keeps the files the agent wrote, but `screen.json`
+and `ranked.json` then describe the old pool: screen and expand again.
 
 **They are harness-agnostic.** Anything that can read and write JSON can drive the
 pipeline: Claude Code, Cursor, Codex, an MCP client, or fifty lines of Python.

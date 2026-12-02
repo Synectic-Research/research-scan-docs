@@ -134,8 +134,9 @@ Stated as category differences, not as claims about any particular product.
 - **Auditable artifacts.** Every drop — retracted, excluded, type-filtered,
   pool-capped — and every source that failed after retries is counted in
   `manifest.json`. Nothing is capped silently.
-- **A reproducible pipeline.** Stages are idempotent and re-runnable; clocks are
-  injectable, so re-runs are byte-identical.
+- **A reproducible pipeline.** Clocks are injectable, so re-runs are
+  byte-identical, and a stage that grows the pool runs once per round: a second
+  run is refused rather than stacked on the first.
 - **Agent-controlled judgement.** The rubrics ship as plain Markdown you can read,
   edit and disagree with.
 

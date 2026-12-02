@@ -40,9 +40,11 @@ head:
   # <<< end generated
 ---
 
-Every transcript below was captured from `research-scan` 0.6.4, installed from
+Every transcript below was captured from `research-scan` 0.6.5, installed from
 PyPI at that exact version, at a terminal width of 100 columns. Help boxes wrap
-to the terminal width; yours may wrap differently.
+to the terminal width; yours may wrap differently. They are rendered by typer,
+which research-scan does not pin, so their layout follows the typer release you
+install: the `<bool>` beside each boolean flag comes from recent typer releases.
 
 There is no `scan` command. The pipeline is staged because it needs a model's
 judgement between stages — see [Installation](/getting-started/installation/#there-is-no-one-shot-scan-command).
@@ -55,8 +57,8 @@ judgement between stages — see [Installation](/getting-started/installation/#t
  Verified evidence scans for a project brief. The agent reasons; this CLI retrieves.
 
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
-│ --version          Print the version and exit.                                                   │
-│ --help             Show this message and exit.                                                   │
+│ --version        <bool>  Print the version and exit.                                             │
+│ --help           <bool>  Show this message and exit.                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Commands ───────────────────────────────────────────────────────────────────────────────────────╮
 │ configure   Set up credentials interactively, then prove they work. Alias: `setup`.              │
@@ -98,9 +100,9 @@ judgement between stages — see [Installation](/getting-started/installation/#t
  Ends by running `doctor`.
 
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
-│ --quiet                   Silence the stderr log.                                                │
-│ --log-level        <str>  Stderr log level. [default: INFO]                                      │
-│ --help                    Show this message and exit.                                            │
+│ --quiet            <bool>  Silence the stderr log.                                               │
+│ --log-level        <str>   Stderr log level. [default: INFO]                                     │
+│ --help             <bool>  Show this message and exit.                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -118,13 +120,13 @@ checked before the first prompt. Otherwise it ends by running `doctor` and exits
  Whichever you pick, the checks and the exit code are the same.
 
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
-│ --sources          <str>  Comma-separated subset of openalex,s2,crossref,arxiv,pubmed. Default:  │
-│                           all.                                                                   │
-│ --verbose                 The full per-check table instead of the summary.                       │
-│ --json                    Machine-readable stdout. This is the CI/agent interface.               │
-│ --quiet                   Silence the stderr log.                                                │
-│ --log-level        <str>  Stderr log level. [default: INFO]                                      │
-│ --help                    Show this message and exit.                                            │
+│ --sources          <str>   Comma-separated subset of openalex,s2,crossref,arxiv,pubmed. Default: │
+│                            all.                                                                  │
+│ --verbose          <bool>  The full per-check table instead of the summary.                      │
+│ --json             <bool>  Machine-readable stdout. This is the CI/agent interface.              │
+│ --quiet            <bool>  Silence the stderr log.                                               │
+│ --log-level        <str>   Stderr log level. [default: INFO]                                     │
+│ --help             <bool>  Show this message and exit.                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -141,8 +143,8 @@ Sample output for all three modes is on
  `--version` on the root stays the bare number for scripts that already parse it.
 
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
-│ --json          Machine-readable stdout.                                                         │
-│ --help          Show this message and exit.                                                      │
+│ --json        <bool>  Machine-readable stdout.                                                   │
+│ --help        <bool>  Show this message and exit.                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -162,7 +164,7 @@ Sample output for all three modes is on
 │ *    SHELL      <str>  bash, zsh or fish. [required]                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
-│ --help          Show this message and exit.                                                      │
+│ --help        <bool>  Show this message and exit.                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -191,10 +193,10 @@ Sample output for all three modes is on
 │                                                       out-of-window total and whether the gap    │
 │                                                       round runs.                                │
 │                                                       [default: standard]                        │
-│ --json                                                Print RunInfo as JSON.                     │
-│ --quiet                                               Silence the stderr log.                    │
+│ --json                <bool>                          Print RunInfo as JSON.                     │
+│ --quiet               <bool>                          Silence the stderr log.                    │
 │ --log-level           <str>                           Stderr log level. [default: INFO]          │
-│ --help                                                Show this message and exit.                │
+│ --help                <bool>                          Show this message and exit.                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -214,23 +216,31 @@ Sample output for all three modes is on
 │ --sources                                        <str>                  Comma-separated override │
 │                                                                         of the domain routing    │
 │                                                                         map.                     │
-│ --include-preprints    --no-include-preprints                           Keep preprints in the    │
+│ --include-preprints    --no-include-preprints    <bool>                 Keep preprints in the    │
 │                                                                         pool.                    │
 │                                                                         [default:                │
 │                                                                         include-preprints]       │
-│ --include-all-types                                                     Keep paratext, errata    │
+│ --include-all-types                              <bool>                 Keep paratext, errata    │
 │                                                                         and datasets.            │
 │ --round                                          <int range> [1<=x<=2]  2 runs the gap round:    │
 │                                                                         `queries.json.round2`,   │
 │                                                                         appended.                │
 │                                                                         [default: 1]             │
-│ --json                                                                  Machine-readable stdout. │
-│ --quiet                                                                 Silence the stderr log.  │
+│ --restart                                        <bool>                 Start the run over from  │
+│                                                                         retrieval: once          │
+│                                                                         retrieval succeeds,      │
+│                                                                         delete every later       │
+│                                                                         stage's CLI-owned files. │
+│                                                                         queries.json,            │
+│                                                                         screen.json and          │
+│                                                                         ranked.json are kept.    │
+│ --json                                           <bool>                 Machine-readable stdout. │
+│ --quiet                                          <bool>                 Silence the stderr log.  │
 │ --log-level                                      <str>                  Stderr log level.        │
 │                                                                         [default: INFO]          │
-│ --no-cache                                                              Bypass the 7-day HTTP    │
+│ --no-cache                                       <bool>                 Bypass the 7-day HTTP    │
 │                                                                         cache.                   │
-│ --help                                                                  Show this message and    │
+│ --help                                           <bool>                 Show this message and    │
 │                                                                         exit.                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
@@ -250,11 +260,11 @@ Sample output for all three modes is on
 │ --round                     <int range> [1<=x<=2]  2 seeds the gap round from what the gap       │
 │                                                    queries found.                                │
 │                                                    [default: 1]                                  │
-│ --json                                             Machine-readable stdout.                      │
-│ --quiet                                            Silence the stderr log.                       │
+│ --json                      <bool>                 Machine-readable stdout.                      │
+│ --quiet                     <bool>                 Silence the stderr log.                       │
 │ --log-level                 <str>                  Stderr log level. [default: INFO]             │
-│ --no-cache                                         Bypass the 7-day HTTP cache.                  │
-│ --help                                             Show this message and exit.                   │
+│ --no-cache                  <bool>                 Bypass the 7-day HTTP cache.                  │
+│ --help                      <bool>                 Show this message and exit.                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -266,12 +276,12 @@ Sample output for all three modes is on
  Count how well each sub-criterion is covered, so the gap round has something to aim at.
 
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
-│ --run              <str>  Run directory. Default: the newest.                                    │
-│ --gap-round               Force the gap round whatever the profile and counts say.               │
-│ --json                    Machine-readable stdout.                                               │
-│ --quiet                   Silence the stderr log.                                                │
-│ --log-level        <str>  Stderr log level. [default: INFO]                                      │
-│ --help                    Show this message and exit.                                            │
+│ --run              <str>   Run directory. Default: the newest.                                   │
+│ --gap-round        <bool>  Force the gap round whatever the profile and counts say.              │
+│ --json             <bool>  Machine-readable stdout.                                              │
+│ --quiet            <bool>  Silence the stderr log.                                               │
+│ --log-level        <str>   Stderr log level. [default: INFO]                                     │
+│ --help             <bool>  Show this message and exit.                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -283,13 +293,13 @@ Sample output for all three modes is on
  Check that every candidate was screened, then order and cut for the reranker.
 
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
-│ --run                       <str>  Run directory. Default: the newest.                           │
-│ --max-in-window             <int>  Cap on in-window rows.                                        │
-│ --max-outside-window        <int>  Cap on out-of-window rows.                                    │
-│ --json                             Machine-readable stdout.                                      │
-│ --quiet                            Silence the stderr log.                                       │
-│ --log-level                 <str>  Stderr log level. [default: INFO]                             │
-│ --help                             Show this message and exit.                                   │
+│ --run                       <str>   Run directory. Default: the newest.                          │
+│ --max-in-window             <int>   Cap on in-window rows.                                       │
+│ --max-outside-window        <int>   Cap on out-of-window rows.                                   │
+│ --json                      <bool>  Machine-readable stdout.                                     │
+│ --quiet                     <bool>  Silence the stderr log.                                      │
+│ --log-level                 <str>   Stderr log level. [default: INFO]                            │
+│ --help                      <bool>  Show this message and exit.                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -301,13 +311,13 @@ Sample output for all three modes is on
  Check every ranked paper against the live record and record what did not match (§10.5).
 
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
-│ --run              <str>  Run directory. Default: the newest.                                    │
-│ --strict                  Require a 95 title match, not 90.                                      │
-│ --json                    Machine-readable stdout.                                               │
-│ --quiet                   Silence the stderr log.                                                │
-│ --log-level        <str>  Stderr log level. [default: INFO]                                      │
-│ --no-cache                Bypass the 7-day HTTP cache.                                           │
-│ --help                    Show this message and exit.                                            │
+│ --run              <str>   Run directory. Default: the newest.                                   │
+│ --strict           <bool>  Require a 95 title match, not 90.                                     │
+│ --json             <bool>  Machine-readable stdout.                                              │
+│ --quiet            <bool>  Silence the stderr log.                                               │
+│ --log-level        <str>   Stderr log level. [default: INFO]                                     │
+│ --no-cache         <bool>  Bypass the 7-day HTTP cache.                                          │
+│ --help             <bool>  Show this message and exit.                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -319,17 +329,17 @@ Sample output for all three modes is on
  Apply the selection rules and render the deliverable (§10.4, §9.8).
 
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
-│ --run                          <str>  Run directory. Default: the newest.                        │
-│ --top                          <int>  Papers to emit.                                            │
-│ --foundational                 <int>  Of --top, slots for out-of-window classics.                │
-│ --contradicting                <int>  Slots reserved for counter-results, capped at half of      │
-│                                       --top. 0 disables.                                         │
-│                                       [default: 1]                                               │
-│ --bib              --no-bib           Also write evidence.bib. [default: bib]                    │
-│ --json                                Machine-readable stdout.                                   │
-│ --quiet                               Silence the stderr log.                                    │
-│ --log-level                    <str>  Stderr log level. [default: INFO]                          │
-│ --help                                Show this message and exit.                                │
+│ --run                          <str>   Run directory. Default: the newest.                       │
+│ --top                          <int>   Papers to emit.                                           │
+│ --foundational                 <int>   Of --top, slots for out-of-window classics.               │
+│ --contradicting                <int>   Slots reserved for counter-results, capped at half of     │
+│                                        --top. 0 disables.                                        │
+│                                        [default: 1]                                              │
+│ --bib              --no-bib    <bool>  Also write evidence.bib. [default: bib]                   │
+│ --json                         <bool>  Machine-readable stdout.                                  │
+│ --quiet                        <bool>  Silence the stderr log.                                   │
+│ --log-level                    <str>   Stderr log level. [default: INFO]                         │
+│ --help                         <bool>  Show this message and exit.                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -363,9 +373,9 @@ before serving beyond your own machine.
  Print the data contracts. `schema.py` is the source of truth for every file on disk.
 
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
-│ --name        <str>  One model, e.g. ScanSummary. Default: every model.                          │
-│ --md                 Render references/schemas.md instead of JSON.                               │
-│ --help               Show this message and exit.                                                 │
+│ --name        <str>   One model, e.g. ScanSummary. Default: every model.                         │
+│ --md          <bool>  Render references/schemas.md instead of JSON.                              │
+│ --help        <bool>  Show this message and exit.                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -377,16 +387,16 @@ before serving beyond your own machine.
  Score a run against a curated golden topic, and merge an independent judge's scores (§13).
 
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
-│ *  --topic            <str>  Golden topic name, e.g. defaults-savings. [required]                │
-│    --run              <str>  Run directory. Default: the newest.                                 │
-│    --golden           <str>  Golden directory. Default: eval/golden.                             │
-│    --judge            <str>  Judge output to merge in.                                           │
-│    --stage            <str>  `full` scores emit + rerank; `candidates` scores retrieval alone.   │
-│                              [default: full]                                                     │
-│    --json                    Machine-readable stdout.                                            │
-│    --quiet                   Silence the stderr log.                                             │
-│    --log-level        <str>  Stderr log level. [default: INFO]                                   │
-│    --help                    Show this message and exit.                                         │
+│ *  --topic            <str>   Golden topic name, e.g. defaults-savings. [required]               │
+│    --run              <str>   Run directory. Default: the newest.                                │
+│    --golden           <str>   Golden directory. Default: eval/golden.                            │
+│    --judge            <str>   Judge output to merge in.                                          │
+│    --stage            <str>   `full` scores emit + rerank; `candidates` scores retrieval alone.  │
+│                               [default: full]                                                    │
+│    --json             <bool>  Machine-readable stdout.                                           │
+│    --quiet            <bool>  Silence the stderr log.                                            │
+│    --log-level        <str>   Stderr log level. [default: INFO]                                  │
+│    --help             <bool>  Show this message and exit.                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -399,5 +409,5 @@ The golden set lives in the main repo under `eval/golden/`. See
 |---|---|
 | `0` | Success. |
 | `1` | A runtime failure: a directory could not be written, every routed source failed in `retrieve`, or `expand` found nothing to grow from. |
-| `2` | A validation or usage failure. Every offending path is listed, not just the first. |
+| `2` | A validation or usage failure. Every offending path is listed, not just the first. Also a refused re-run: `expand` and the gap round's two stages each run once, and `retrieve` refuses once a later stage has run — `retrieve --restart` starts over. |
 | `3` | A mandatory readiness check failed. |

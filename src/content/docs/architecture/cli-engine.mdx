@@ -127,7 +127,9 @@ first.
   least one limitation, a packet without one does not validate.
 
 Exit codes are stable: `0` success, `2` a validation or usage failure, `3` a
-mandatory readiness check failed.
+mandatory readiness check failed. A stage that grows the pool also exits 2 on a
+second run, naming what it found, because a second run would stack new additions
+on the first; `retrieve --restart` is the way back.
 
 ## Ordering rules that carry meaning
 

@@ -108,6 +108,10 @@ research-scan emit --json
 Every stage takes `--json` for machine-readable stdout and `--quiet` to silence
 the stderr log. Exit codes are stable: `0` success, `2` a validation or usage
 failure with every offending path listed, `3` a mandatory readiness check failed.
+An exit `2` whose errors are `found:` lines is a refused re-run, not a bad file:
+do not retry it. Nothing was written, so carry on from the next step. To redo the
+stage, remove any `round2` from `queries.json`, run `retrieve --restart`, then
+screen and expand again.
 
 ### What your harness must write
 
