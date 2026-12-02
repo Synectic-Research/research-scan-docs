@@ -28,10 +28,24 @@
     "integrations/mcp-clients.mdx"
   ],
 
+  "_transcript_exemptions": [
+    "A page in current_transcripts that could not be recaptured at a release, with the",
+    "release its transcripts come from and why. For for_release only, check a. accepts",
+    "that one older version in the page's fenced blocks and waives the current-release",
+    "transcript. The page's prose must say which release its transcripts come from, and",
+    "check b. allows that version in prose only while the exemption holds, so it needs no",
+    "allowlist entry. The entry fails the check once the release moves on or the page",
+    "stops stating the older version, so it cannot outlive its reason: recapture the",
+    "page, delete its provenance sentence and the entry (leave the list empty), and the",
+    "full check is back."
+  ],
+  "transcript_exemptions": [],
+
   "_version_allowlist": [
     "Every product-version occurrence in prose (outside fenced code blocks). Anything",
-    "not listed here fails. tracks_current: true means the value must equal",
-    "current_release, so a release pass cannot leave it behind."
+    "not listed here fails, except a transcript exemption's own version on its own page.",
+    "tracks_current: true means the value must equal current_release, so a release pass",
+    "cannot leave it behind."
   ],
   "version_allowlist": [
     {

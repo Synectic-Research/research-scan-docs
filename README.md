@@ -47,6 +47,11 @@ appear complete wherever its figures do, timing and cost figures live only on th
 Measurements page, and the configuration pages must not describe `NCBI_API_KEY`
 as enabling PubMed retrieval.
 
+When a listed page genuinely cannot be recaptured at a release, record it in
+`transcript_exemptions` with the release its transcripts come from and why, and
+say so on the page. The check accepts that one older version for that one
+release and fails again once either moves on.
+
 ## Domain
 
 The site is live at **https://researchscan.synectic.org**.

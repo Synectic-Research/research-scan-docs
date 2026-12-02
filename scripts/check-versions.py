@@ -69,22 +69,56 @@ def main() -> int:
     current = FACTS["current_release"]
     split = {name: split_fences(body) for name, body in docs.items()}
 
-    # a. Transcripts state the current release, and nothing else.
+    # a. Transcripts state the current release, and nothing else — except on a page
+    # release-facts.json exempts for this release, which may state its one older version
+    # and must say so in its prose.
+    exempt: dict[str, str] = {}
+    for entry in FACTS.get("transcript_exemptions", []):
+        name, older = entry["file"], entry["captured_from"]
+        if entry["for_release"] != current:
+            fail(
+                "a. transcripts",
+                f"{name}: exempted for {entry['for_release']}, but the release is {current}"
+                " — recapture the page and drop the exemption",
+            )
+        elif name not in FACTS["current_transcripts"]:
+            fail(
+                "a. transcripts",
+                f"{name}: exempted but not in current_transcripts — only a page that must be"
+                " recaptured can be exempted",
+            )
+        elif name not in split:
+            fail("a. transcripts", f"{name}: exempted but does not exist")
+        elif older not in product_versions(split[name][1]):
+            fail(
+                "a. transcripts",
+                f"{name}: exempted at {older}, which its transcripts no longer state"
+                " — drop the exemption",
+            )
+        elif older not in product_versions(split[name][0]):
+            fail(
+                "a. transcripts",
+                f"{name}: exempted at {older}, but its prose never says its transcripts"
+                f" come from {older}",
+            )
+        else:
+            exempt[name] = older
     for name, (_, fenced) in split.items():
         for found in sorted(product_versions(fenced)):
-            if found != current:
+            if found != current and found != exempt.get(name):
                 fail("a. transcripts", f"{name}: fenced block states {found}, not {current}")
     for name in FACTS["current_transcripts"]:
         if name not in split:
             fail("a. transcripts", f"{name}: listed in current_transcripts but does not exist")
-        elif current not in split[name][1]:
+        elif name not in exempt and current not in split[name][1]:
             fail(
                 "a. transcripts",
                 f"{name}: no captured transcript states {current} — recapture it",
             )
 
-    # b. Every product-version occurrence in prose is allowlisted.
-    allowed: dict[str, set[str]] = {}
+    # b. Every product-version occurrence in prose is allowlisted. An exempt page's older
+    # version is allowed by its live exemption alone, so the sentence cannot outlive it.
+    allowed: dict[str, set[str]] = {name: {older} for name, older in exempt.items()}
     for entry in FACTS["version_allowlist"]:
         if entry["tracks_current"] and entry["value"] != current:
             fail(
