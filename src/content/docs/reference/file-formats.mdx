@@ -167,6 +167,8 @@ jq '.[] | {rank, title, relation, verified: .verification.verified}' evidence.js
 jq '.[] | select(.verification.verified | not)
         | {title, mismatches: .verification.mismatches}' evidence.json
 
-# what was dropped, and why
-jq '.drops' manifest.json
+# what was dropped, and why, per stage (null when that stage did not run)
+jq '{retrieval: .retrieval.dropped, expansion: .expansion.dropped,
+     gap_retrieval: .retrieval_round2.dropped, gap_expansion: .expansion_round2.dropped,
+     retracted_at_emit: .emit.dropped_retracted}' manifest.json
 ```
