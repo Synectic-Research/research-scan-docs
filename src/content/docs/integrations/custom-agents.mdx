@@ -97,8 +97,16 @@ research-scan retrieve --json
 research-scan expand --json
 # → score the expansion batches, append to screen.json
 research-scan coverage --json
-# → optionally: write round-2 queries, then
-#   research-scan retrieve --round 2 && research-scan expand --round 2
+# → coverage.json's gap_round.should_run false: skip to shortlist (quick never
+#   runs the round; coverage --gap-round forces it). True: write the gap queries
+#   under round2 in queries.json, leaving queries as it is, then
+research-scan retrieve --round 2 --json
+# → score the gap-round batches (rNN), append to screen.json
+research-scan expand --round 2 --json
+# → exit 1 means no gap-round paper scored 2 or more: nothing to grow from, carry
+#   on. Otherwise score its expansion batches (xrNN), append to screen.json
+research-scan coverage --json
+# → records what the gap round recovered
 research-scan shortlist --json
 # → write ranked.json
 research-scan verify --json
@@ -106,8 +114,10 @@ research-scan emit --json
 ```
 
 Every stage takes `--json` for machine-readable stdout and `--quiet` to silence
-the stderr log. Exit codes are stable: `0` success, `2` a validation or usage
-failure with every offending path listed, `3` a mandatory readiness check failed.
+the stderr log. Exit codes are stable: `0` success, `1` a runtime failure, `2` a
+validation or usage failure with every offending path listed, `3` a mandatory
+readiness check failed. An exit `1` from `expand --round 2` whose error says the
+gap round has nothing to grow from is a normal outcome: carry on.
 An exit `2` whose errors are `found:` lines is a refused re-run, not a bad file:
 do not retry it. Nothing was written, so carry on from the next step. To redo the
 stage, remove any `round2` from `queries.json`, run `retrieve --restart`, then
